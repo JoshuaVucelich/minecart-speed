@@ -2,19 +2,15 @@ package com.vwsdigital.minecartspeed;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permission;
-import net.minecraft.server.permissions.PermissionLevel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class MinecartSpeed implements ModInitializer {
 	public static final String MOD_ID = "minecart-speed";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-
-	private static final Permission OP_PERMISSION =
-			new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS);
 
 	private static volatile MinecartSpeedConfig CONFIG;
 
@@ -30,7 +26,7 @@ public class MinecartSpeed implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> {
 			dispatcher.register(Commands.literal("minecartspeed")
-					.requires(source -> source.permissions().hasPermission(OP_PERMISSION))
+					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.then(Commands.literal("reload").executes(ctx -> {
 						CONFIG = MinecartSpeedConfig.loadOrCreate();
 						ctx.getSource().sendSuccess(

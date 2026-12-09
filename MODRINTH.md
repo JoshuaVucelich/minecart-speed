@@ -95,7 +95,7 @@ level 2+) to apply the new values without restarting.
 ## Requirements
 
 - Minecraft (matches the version in the jar)
-- Fabric Loader 0.19.5+
+- Fabric Loader 0.20.1+
 - Fabric API
 - Java 25
 
