@@ -18,10 +18,10 @@ Each tick, movement faster than vanilla's 0.4 blocks is split into smaller steps
 
 ## Requirements
 
-This branch targets Minecraft 26.3.
+This branch targets Minecraft 26.4.
 
-- Minecraft `~26.3`
-- Fabric Loader `>= 0.19.5`
+- Minecraft `~26.4`
+- Fabric Loader `>= 0.20.1`
 - Fabric API
 - Java 25 or newer
 
